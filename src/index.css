@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ZestyBites Futuristic Design System
+   Glassmorphism | Neon Accents | Minimalist Layout
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    /* Glassmorphism surfaces */
+    --glass: 240 8% 8%;
+    --glass-light: 240 6% 12%;
+    --glass-border: 240 4% 18%;
+
+    /* Neon accent colors */
+    --neon-orange: 20 100% 60%;
+    --neon-pink: 320 100% 65%;
+    --neon-purple: 270 100% 70%;
+    --neon-cyan: 180 100% 60%;
+    --neon-green: 120 100% 60%;
+
+    /* Primary brand gradient (orange to pink) */
+    --primary: 20 100% 60%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 20 100% 70%;
+
+    /* Secondary colors */
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 0 0% 90%;
+
+    /* Muted colors */
+    --muted: 240 5% 10%;
+    --muted-foreground: 240 4% 60%;
+
+    /* Accent colors */
+    --accent: 270 100% 70%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Success/Error states */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 120 100% 60%;
+    --success-foreground: 0 0% 98%;
+
+    /* Interactive elements */
+    --border: 240 4% 18%;
+    --input: 240 6% 12%;
+    --ring: 20 100% 60%;
+
+    /* Cards and surfaces */
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Design tokens */
+    --radius: 1rem;
+    --shadow-glow: 0 0 30px hsl(var(--primary) / 0.3);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --blur-strong: blur(20px);
+    --blur-medium: blur(10px);
+    --blur-light: blur(5px);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--neon-orange)) 0%, hsl(var(--neon-pink)) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--neon-purple)) 0%, hsl(var(--neon-cyan)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--neon-orange) / 0.8) 0%, hsl(var(--neon-pink) / 0.8) 50%, hsl(var(--neon-purple) / 0.8) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass) / 0.8) 0%, hsl(var(--glass-light) / 0.6) 100%);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-glow: all 0.3s ease-in-out;
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-display: 'Orbitron', monospace;
+  }
+
+  .dark {
+    /* Dark mode already defined in root, keeping consistent */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-primary;
+    background: radial-gradient(ellipse 80% 80% at 50% -20%, hsl(var(--neon-purple) / 0.1), transparent),
+                radial-gradient(ellipse 80% 80% at 80% 80%, hsl(var(--neon-orange) / 0.08), transparent),
+                hsl(var(--background));
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Glassmorphism base class */
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: var(--blur-medium);
+    border: 1px solid hsl(var(--glass-border) / 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, hsl(var(--glass) / 0.9) 0%, hsl(var(--glass-light) / 0.8) 100%);
+    backdrop-filter: var(--blur-strong);
+    border: 1px solid hsl(var(--glass-border) / 0.5);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 hsl(var(--glass-border) / 0.2);
+  }
+
+  .glass-light {
+    background: linear-gradient(135deg, hsl(var(--glass) / 0.4) 0%, hsl(var(--glass-light) / 0.3) 100%);
+    backdrop-filter: var(--blur-light);
+    border: 1px solid hsl(var(--glass-border) / 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Neon glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Pulse glow animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Hover scale animation */
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+
+  /* Button variants */
+  .btn-neon {
+    background: var(--gradient-primary);
+    @apply text-white border-0 shadow-lg hover:shadow-xl;
+    transition: var(--transition-smooth);
+  }
+
+  .btn-neon:hover {
+    box-shadow: var(--shadow-glow), 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .btn-glass {
+    @apply glass text-foreground border border-glass-border/30;
+    transition: var(--transition-smooth);
+  }
+
+  .btn-glass:hover {
+    @apply glass-strong;
+    transform: translateY(-1px);
+  }
+}
+
+@layer utilities {
+  /* Custom keyframes */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(var(--primary) / 0.6), 0 0 50px hsl(var(--primary) / 0.4);
+    }
+  }
+
+  /* Scroll bar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
